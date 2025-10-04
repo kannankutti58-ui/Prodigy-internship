@@ -1,0 +1,77 @@
+[
+  {
+    "id": 1759489531652,
+    "userId": 1759485371792,
+    "content": "TASK5",
+    "media": [
+      "uploads/1759489531636-sem-2.png"
+    ],
+    "tags": [
+      "#kutty"
+    ],
+    "likes": [
+      1759487683631
+    ],
+    "comments": []
+  },
+  {
+    "id": 1759489334858,
+    "userId": 1759485371792,
+    "content": "HI",
+    "media": [
+      "uploads/1759489334844-dt.png"
+    ],
+    "tags": [
+      "#bala"
+    ],
+    "likes": [
+      1759485371792
+    ],
+    "comments": []
+  },
+  {
+    "id": 1759488952592,
+    "userId": 1759487683631,
+    "content": "EBIKE",
+    "media": [
+      "uploads/1759488952569-e-bike.png"
+    ],
+    "tags": [
+      "#kutty"
+    ],
+    "likes": [
+      1759485371792
+    ],
+    "comments": []
+  },
+  {
+    "id": 1759487984930,
+    "userId": 1759487683631,
+    "content": "kutty",
+    "media": [
+      "uploads/1759487984907-4 page.png"
+    ],
+    "tags": [
+      "#kutty"
+    ],
+    "likes": [
+      1759485371792,
+      1759487683631
+    ],
+    "comments": []
+  },
+  {
+    "id": 1759487654167,
+    "userId": 1759485371792,
+    "content": "hi this is my first post",
+    "media": [],
+    "tags": [
+      "#bala"
+    ],
+    "likes": [
+      1759487683631,
+      1759485371792
+    ],
+    "comments": []
+  }
+]

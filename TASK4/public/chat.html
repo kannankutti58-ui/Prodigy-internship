@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat Room</title>
+  <script src="/socket.io/socket.io.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #ffb347, #ffcc33);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+    }
+
+    .container {
+      display: flex;
+      width: 90%;
+      max-width: 1000px;
+      height: 90vh;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    /* Active Users Column */
+    .users-column {
+      width: 200px;
+      background: #f0f0f0;
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .users-column h4 {
+      text-align: center;
+      margin: 0 0 10px 0;
+    }
+
+    .users-column div.user {
+      padding: 8px;
+      border-bottom: 1px solid #ccc;
+    }
+
+    /* Chat Column */
+    .chat-column {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      padding: 10px;
+    }
+
+    #roomName {
+      text-align: center;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    #messages {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 10px;
+      border-radius: 10px;
+      background: #f9f9f9;
+      margin-bottom: 10px;
+    }
+
+    .message {
+      padding: 8px 12px;
+      border-radius: 12px;
+      max-width: 70%;
+      word-wrap: break-word;
+    }
+
+    /* Your messages */
+    .message.self {
+      background: #43e97b; /* Green */
+      color: white;
+      align-self: flex-end;
+      text-align: right;
+    }
+
+    /* Other users' messages */
+    .message.other {
+      background: #e1f5fe; /* Light blue */
+      color: #333;
+      align-self: flex-start;
+      text-align: left;
+    }
+
+    .input-container {
+      display: flex;
+      gap: 10px;
+    }
+
+    #msgInput {
+      flex: 1;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 10px 15px;
+      border-radius: 8px;
+      border: none;
+      background: #ff9800;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #ffb74d;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Users Column -->
+    <div class="users-column">
+      <h4>Active Users</h4>
+      <div id="activeUsers"></div>
+    </div>
+
+    <!-- Chat Column -->
+    <div class="chat-column">
+      <div id="roomName"></div>
+      <div id="messages"></div>
+      <div class="input-container">
+        <input id="msgInput" type="text" placeholder="Type a message... 😎">
+        <button onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const username = urlParams.get("username");
+    const room = urlParams.get("room");
+
+    document.getElementById("roomName").textContent = `Room: ${room}`;
+
+    const socket = io();
+
+    // Join the room
+    socket.emit("joinRoom", { username, room });
+
+    // Send message
+    function sendMessage() {
+      const input = document.getElementById("msgInput");
+      const msg = input.value.trim();
+      if(msg !== "") {
+        socket.emit("chatMessage", msg);
+        input.value = "";
+      }
+    }
+
+    // Display messages
+    socket.on("chatMessage", (data) => {
+      const div = document.createElement("div");
+      div.classList.add("message");
+      div.classList.add(data.username === username ? "self" : "other");
+      div.innerHTML = `<strong>${data.username}:</strong> ${data.msg}`;
+      document.getElementById("messages").appendChild(div);
+      div.scrollIntoView();
+    });
+
+    // Update active users list
+    socket.on("updateUsers", (users) => {
+      const usersDiv = document.getElementById("activeUsers");
+      usersDiv.innerHTML = "";
+      users.forEach(u => {
+        const userDiv = document.createElement("div");
+        userDiv.classList.add("user");
+        userDiv.textContent = u;
+        usersDiv.appendChild(userDiv);
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local Store E-commerce</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1>🛍️ Local Store E-commerce Platform</h1>
+    <input type="text" id="search" placeholder="🔍 Search products..." onkeyup="searchProducts()">
+    <select id="price-filter" onchange="filterProducts()">
+      <option value="all">Filter by Price</option>
+      <option value="0-2000">Below ₹2000</option>
+      <option value="2000-3000">₹2000 - ₹3000</option>
+      <option value="3000+">Above ₹3000</option>
+    </select>
+  </header>
+
+  <!-- Products Section -->
+  <section class="products" id="product-list">
+    <div class="product-card" data-name="Running Shoes" data-price="1999">
+      <img src="https://images.unsplash.com/photo-1606813902773-b99d9a0e4d1d?w=400" alt="Shoes">
+      <h2>Running Shoes</h2>
+      <p>Comfortable sports shoes for everyday wear.</p>
+      <span>₹1,999</span>
+      <button onclick="addToCart('Running Shoes',1999)">Add to Cart</button>
+      <div class="reviews">
+        ⭐⭐⭐⭐☆ (45 reviews)<br>
+        "Very comfortable!" – Raj
+      </div>
+    </div>
+
+    <div class="product-card" data-name="Wireless Headphones" data-price="2499">
+      <img src="https://images.unsplash.com/photo-1512499617640-c2f999098f5d?w=400" alt="Headphones">
+      <h2>Wireless Headphones</h2>
+      <p>Noise-cancelling over-ear headphones.</p>
+      <span>₹2,499</span>
+      <button onclick="addToCart('Wireless Headphones',2499)">Add to Cart</button>
+      <div class="reviews">
+        ⭐⭐⭐⭐⭐ (32 reviews)<br>
+        "Sound quality is amazing!" – Meena
+      </div>
+    </div>
+
+    <div class="product-card" data-name="Smart Watch" data-price="3499">
+      <img src="https://images.unsplash.com/photo-1580910051071-8a23c3b4cf63?w=400" alt="Watch">
+      <h2>Smart Watch</h2>
+      <p>Track fitness, notifications, and more.</p>
+      <span>₹3,499</span>
+      <button onclick="addToCart('Smart Watch',3499)">Add to Cart</button>
+      <div class="reviews">
+        ⭐⭐⭐⭐☆ (58 reviews)<br>
+        "Battery life is great." – Arjun
+      </div>
+    </div>
+  </section>
+
+  <!-- Cart Section -->
+  <section class="cart">
+    <h2>🛒 Shopping Cart</h2>
+    <ul id="cart-items"></ul>
+    <p id="total">Total: ₹0</p>
+    <button onclick="proceedToCheckout()">Proceed to Checkout</button>
+  </section>
+
+  <!-- Checkout Section -->
+  <section class="checkout" id="checkout">
+    <h2>✅ Checkout</h2>
+    <p>Your order summary:</p>
+    <ul id="checkout-items"></ul>
+    <h3 id="checkout-total"></h3>
+    <button onclick="trackOrder()">Track Order</button>
+  </section>
+
+  <!-- Order Tracking -->
+  <section class="tracking" id="tracking">
+    <h2>📦 Order Tracking</h2>
+    <p>Status: <span id="order-status">Processing...</span></p>
+  </section>
+
+  <!-- Contact Us -->
+  <footer>
+    <h2>📞 Customer Support</h2>
+    <p>Have issues? Contact us at <b>support@localstore.com</b> or call <b>+91 9876543210</b></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

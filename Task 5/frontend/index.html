@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Social Media App</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+
+  <header>
+    <h1>Social Media App</h1>
+    <button id="logoutBtn" style="display:none;">Sign Out</button>
+  </header>
+
+  <!-- Register Section -->
+  <div id="registerSection" class="card">
+    <h2>Register</h2>
+    <form id="registerForm">
+      <input type="text" id="regUsername" placeholder="Username" required><br>
+      <input type="email" id="regEmail" placeholder="Email" required><br>
+      <input type="password" id="regPassword" placeholder="Password" required><br>
+      <button type="submit" class="btn">Register</button>
+    </form>
+  </div>
+
+  <!-- Login Section -->
+  <div id="loginSection" class="card">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <input type="email" id="loginEmail" placeholder="Email" required><br>
+      <input type="password" id="loginPassword" placeholder="Password" required><br>
+      <button type="submit" class="btn">Login</button>
+    </form>
+  </div>
+
+  <!-- Create Post Section -->
+  <div id="postSection" class="card" style="display:none;">
+    <h2>Create Post</h2>
+    <form id="postForm">
+      <textarea id="postContent" placeholder="What's on your mind? Use @username to mention someone." required></textarea><br>
+      <input type="text" id="postTags" placeholder="tags,comma,separated"><br>
+      <input type="file" id="postMedia" name="media" multiple><br>
+      <button type="submit" class="btn">Post</button>
+    </form>
+  </div>
+
+  <!-- Feed Section -->
+  <h2>Feed</h2>
+  <div id="feed"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
